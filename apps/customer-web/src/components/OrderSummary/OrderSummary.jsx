@@ -59,7 +59,7 @@ const OrderSummary = ({
 
         {(cart?.branchName || cart?.restaurant?.name) && (
           <div className="order-summary-origin">
-            <span className="order-summary-origin-label">Cá»­a hÃ ng phá»¥c vá»¥:</span>
+            <span className="order-summary-origin-label">Cửa hàng phục vụ:</span>
             <strong className="order-summary-origin-name">
               {cart?.restaurant?.name ||
                 (cart?.merchantName

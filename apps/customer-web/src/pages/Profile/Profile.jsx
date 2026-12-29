@@ -703,7 +703,7 @@ const Profile = () => {
 
                   <h1 className="profile-sub-title">TÃªn</h1>
                   <p className="profile-sub-desc">
-                    ÄÃ¢y lÃ  tÃªn báº¡n muá»‘n ngÆ°á»i khÃ¡c sá»­ dá»¥ng khi Ä‘á» cáº­p Ä‘áº¿n báº¡n.
+                    Đây là tên bạn muốn người khác sử dụng khi đề cập đến bạn.
                   </p>
 
                   <form onSubmit={handleSaveName} className="profile-name-form">
@@ -811,7 +811,7 @@ const Profile = () => {
                   <p className="profile-sub-desc">
                     {phoneStep === "input"
                       ? "Äá»ƒ báº£o vá»‡ an toÃ n tÃ i khoáº£n, vui lÃ²ng xÃ¡c nháº­n máº­t kháº©u hiá»‡n táº¡i. MÃ£ OTP xÃ¡c thá»±c sáº½ Ä‘Æ°á»£c gá»­i vá» email Ä‘Äƒng kÃ½ cá»§a báº¡n."
-                      : `MÃ£ OTP xÃ¡c thá»±c 6 chá»¯ sá»‘ Ä‘Ã£ Ä‘Æ°á»£c gá»­i Ä‘áº¿n email tÃ i khoáº£n cá»§a báº¡n: ${user?.email}`}
+                      : `Mã OTP xác thực 6 chữ số đã được gửi đến email tài khoản của bạn: ${user?.email}`}
                   </p>
 
                   <div className="profile-current-email-badge">
@@ -1047,7 +1047,7 @@ const Profile = () => {
                           </button>
                         </div>
                         <p className="profile-helper-note">
-                          XÃ¡c thá»±c máº­t kháº©u báº£o vá»‡ tÃ i khoáº£n trÆ°á»›c khi gá»­i mÃ£ xÃ¡c minh
+                          Xác thực mật khẩu bảo vệ tài khoản trước khi gửi mã xác minh
                         </p>
                       </div>
 

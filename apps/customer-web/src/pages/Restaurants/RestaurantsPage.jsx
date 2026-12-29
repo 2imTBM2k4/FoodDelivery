@@ -222,7 +222,7 @@ const RestaurantsPage = () => {
                 />
               </div>
               <div className="restaurants-filter-field">
-                <label htmlFor="maximum-delivery-fee">PhÃ­ giao hÃ ng Æ°á»›c tÃ­nh</label>
+                <label htmlFor="maximum-delivery-fee">Phí giao hàng ước tính</label>
                 <RoundedSelect
                   id="maximum-delivery-fee"
                   value={maximumDeliveryFee}

@@ -432,9 +432,9 @@ const ItemOptionsSheet = ({
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 id="remove-carts-title">Äá»•i chi nhÃ¡nh Ä‘áº·t hÃ ng?</h3>
+            <h3 id="remove-carts-title">Đổi chi nhánh đặt hàng?</h3>
             <p id="remove-carts-description">
-              Giá» hÃ ng cá»§a báº¡n Ä‘ang chá»©a mÃ³n tá»« má»™t chi nhÃ¡nh khÃ¡c. Má»—i Ä‘Æ¡n hÃ ng chá»‰ Ã¡p dá»¥ng cho má»™t chi nhÃ¡nh duy nháº¥t. Báº¡n cÃ³ muá»‘n lÃ m má»›i giá» hÃ ng Ä‘á»ƒ chá»n mÃ³n tá»« chi nhÃ¡nh nÃ y khÃ´ng?
+              Giỏ hàng của bạn đang chứa món từ một chi nhánh khác. Mỗi đơn hàng chỉ áp dụng cho một chi nhánh duy nhất. Bạn có muốn làm mới giỏ hàng để chọn món từ chi nhánh này không?
             </p>
             <div className="confirm-dialog-buttons">
               <button
@@ -451,7 +451,7 @@ const ItemOptionsSheet = ({
                 onClick={() => setConflictModalOpen(false)}
                 disabled={isResettingCart}
               >
-                Giá»¯ giá» hÃ ng cÅ©
+                Giữ giỏ hàng cũ
               </button>
             </div>
           </div>

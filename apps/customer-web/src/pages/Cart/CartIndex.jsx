@@ -58,14 +58,14 @@ const CartIndex = () => {
       if (clearedIds.length > 0) {
         notificationService.success(
           "ÄÃ£ xÃ³a giá» hÃ ng",
-          `ÄÃ£ xÃ³a ${clearedIds.length} giá» hÃ ng thÃ nh cÃ´ng.`,
+          `Đã xóa ${clearedIds.length} giỏ hàng thành công.`,
           { audience: "user" }
         );
       }
       if (failedIds.length > 0) {
         notificationService.error(
           "KhÃ´ng thá»ƒ xÃ³a giá» hÃ ng",
-          `KhÃ´ng thá»ƒ xÃ³a ${failedIds.length} giá» hÃ ng Ä‘Ã£ chá»n. Vui lÃ²ng thá»­ láº¡i.`,
+          `Không thể xóa ${failedIds.length} giỏ hàng đã chọn. Vui lòng thử lại.`,
           {
             audience: "user",
             priority: "high",

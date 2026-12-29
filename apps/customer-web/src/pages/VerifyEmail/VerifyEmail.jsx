@@ -128,7 +128,7 @@ const VerifyEmail = () => {
             <div className="verify-loading-icon">
               <Loader2 size={44} className="spin-icon" />
             </div>
-            <h1>Äang kÃ­ch hoáº¡t tÃ i khoáº£n</h1>
+            <h1>Đang kích hoạt tài khoản</h1>
             <p className="verify-desc">
               Há»‡ thá»‘ng FoodDelivery Ä‘ang xÃ¡c thá»±c liÃªn káº¿t cá»§a báº¡n. Vui lÃ²ng chá» trong giÃ¢y lÃ¡t...
             </p>
@@ -140,7 +140,7 @@ const VerifyEmail = () => {
             <div className="verify-success-icon">
               <CheckCircle size={44} />
             </div>
-            <h1>KÃ­ch hoáº¡t thÃ nh cÃ´ng!</h1>
+            <h1>Kích hoạt thành công!</h1>
             <p className="verify-desc">{message}</p>
             <button className="verify-btn-primary" onClick={handleGoToLogin}>
               ÄÄƒng nháº­p ngay <ArrowRight size={18} />
@@ -153,7 +153,7 @@ const VerifyEmail = () => {
             <div className="verify-error-icon">
               <AlertTriangle size={44} />
             </div>
-            <h1>KÃ­ch hoáº¡t khÃ´ng thÃ nh cÃ´ng</h1>
+            <h1>Kích hoạt không thành công</h1>
             <p className="verify-desc">{message}</p>
 
             <form onSubmit={handleResend} className="verify-resend-form">

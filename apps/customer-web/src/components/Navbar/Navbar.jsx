@@ -268,7 +268,7 @@ const Navbar = ({ setShowLogin }) => {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <UserRound size={16} />
-                <span>TÃ i khoáº£n ({user?.name || "KhÃ¡ch hÃ ng"})</span>
+                <span>Tài khoản ({user?.name || "Khách hàng"})</span>
               </Link>
               <button
                 type="button"

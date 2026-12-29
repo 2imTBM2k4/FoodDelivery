@@ -442,7 +442,7 @@ const LoginPopup = ({ setShowLogin }) => {
           <div className="apple-modal-header">
             <div className="apple-verify-step-badge">
               <span className="apple-verify-step-dot" />
-              <span>BÆ°á»›c 2/2: KÃ­ch hoáº¡t tÃ i khoáº£n</span>
+              <span>Bước 2/2: Kích hoạt tài khoản</span>
             </div>
             <button
               type="button"
@@ -464,7 +464,7 @@ const LoginPopup = ({ setShowLogin }) => {
             <h3 className="apple-verify-main-title">Kiá»ƒm tra email Ä‘á»ƒ kÃ­ch hoáº¡t</h3>
 
             <p className="apple-verify-lead-desc">
-              Há»‡ thá»‘ng Ä‘Ã£ gá»­i liÃªn káº¿t kÃ­ch hoáº¡t tÃ i khoáº£n Ä‘áº¿n Ä‘á»‹a chá»‰:
+              Hệ thống đã gửi liên kết kích hoạt tài khoản đến địa chỉ:
             </p>
 
             <div className="apple-verify-email-pill" title={targetEmail}>
@@ -475,7 +475,7 @@ const LoginPopup = ({ setShowLogin }) => {
             <div className="apple-verify-guide-box">
               <div className="apple-verify-guide-header">
                 <HelpCircle size={15} className="apple-verify-guide-icon" />
-                <span>HÆ°á»›ng dáº«n hoÃ n táº¥t Ä‘Äƒng kÃ½:</span>
+                <span>Hướng dẫn hoàn tất đăng ký:</span>
               </div>
               <ol className="apple-verify-steps-list">
                 <li>
@@ -487,13 +487,13 @@ const LoginPopup = ({ setShowLogin }) => {
                 <li>
                   <span className="apple-step-marker">2</span>
                   <div className="apple-step-desc">
-                    TÃ¬m thÆ° tá»« <strong>FoodDelivery</strong> vÃ  báº¥m nÃºt <strong>&quot;KÃ­ch hoáº¡t tÃ i khoáº£n ngay&quot;</strong>.
+                    Tìm thư từ <strong>FoodDelivery</strong> và bấm nút <strong>&quot;Kích hoạt tài khoản ngay&quot;</strong>.
                   </div>
                 </li>
                 <li>
                   <span className="apple-step-marker">3</span>
                   <div className="apple-step-desc">
-                    Sau khi trang xÃ¡c nháº­n thÃ nh cÃ´ng xuáº¥t hiá»‡n, quay láº¡i Ä‘Ã¢y Ä‘á»ƒ Ä‘Äƒng nháº­p.
+                    Sau khi trang xác nhận thành công xuất hiện, quay lại đây để đăng nhập.
                   </div>
                 </li>
               </ol>

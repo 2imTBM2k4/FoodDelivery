@@ -80,9 +80,9 @@ const OrderReviewPrompt = ({ order, onFlowChanged }) => {
             BÆ°á»›c {currentStep}/{totalSteps}
           </p>
           <h3 id={`review-title-${order._id}`}>
-            Báº¡n Ä‘Ã¡nh giÃ¡ {target.name || targetLabel(nextTarget.targetType)} tháº¿ nÃ o?
+            Bạn đánh giá {target.name || targetLabel(nextTarget.targetType)} thế nào?
           </h3>
-          <p className="order-review-help">Báº¡n chá»‰ cÃ³ thá»ƒ gá»­i hoáº·c bá» qua lá»±a chá»n nÃ y má»™t láº§n.</p>
+          <p className="order-review-help">Bạn chỉ có thể gửi hoặc bỏ qua lựa chọn này một lần.</p>
           <div className="order-review-stars" role="group" aria-label="Chá»n sá»‘ sao tá»« 1 Ä‘áº¿n 5">
             {[1, 2, 3, 4, 5].map((rating) => (
               <button
@@ -140,7 +140,7 @@ const OrderReviewPrompt = ({ order, onFlowChanged }) => {
     <>
       <section className="order-review-prompt" aria-label="ÄÃ¡nh giÃ¡ Ä‘Æ¡n hÃ ng">
         <div>
-          <strong>ÄÆ¡n hÃ ng Ä‘Ã£ hoÃ n thÃ nh</strong>
+          <strong>Đơn hàng đã hoàn thành</strong>
           <p>HÃ£y Ä‘Ã¡nh giÃ¡ {targetLabel(nextTarget.targetType)} trÆ°á»›c khi chuyá»ƒn sang bÆ°á»›c tiáº¿p theo.</p>
         </div>
         <button type="button" className="order-review-open" onClick={() => setIsOpen(true)}>
