@@ -1,0 +1,24 @@
+{
+  "name": "@food-delivery/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "pretest": "npm run build --workspace=@food-delivery/contracts",
+    "test": "npm run build && node --test tests/getDeliveryFees.test.mjs",
+    "typecheck": "tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@food-delivery/contracts": "0.1.0"
+  }
+}

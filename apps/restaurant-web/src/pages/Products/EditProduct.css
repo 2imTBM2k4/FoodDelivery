@@ -1,0 +1,57 @@
+.edit-img-label {
+  display: inline-block;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.edit-img-label img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border-color);
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.edit-img-label img[src*="assets/upload_area"] {
+  height: auto;
+  object-fit: contain;
+  border: none;
+}
+
+.edit-img-label:hover img {
+  opacity: 0.85;
+  border-color: var(--accent-color);
+}
+
+.upload-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.edit-cancel-btn {
+  padding: 12px 24px;
+  background-color: var(--body-color);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.edit-cancel-btn:hover {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}

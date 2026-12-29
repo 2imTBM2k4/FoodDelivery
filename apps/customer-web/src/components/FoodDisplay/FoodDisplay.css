@@ -1,0 +1,30 @@
+.food-display {
+  margin-top: 10px;
+}
+
+.food-display-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.no-items-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+@media (max-width: 1050px) {
+  .food-display-list {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 750px) {
+  .food-display-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+}

@@ -1,0 +1,51 @@
+services:
+  backend:
+    build: ./apps/api
+    container_name: fooddelivery-backend
+    env_file:
+      - ./apps/api/.env
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+  user:
+    build:
+      context: .
+      dockerfile: apps/customer-web/Dockerfile
+      args:
+        VITE_API_URL: ${CUSTOMER_WEB_API_URL:-http://localhost:4000}
+        VITE_TURNSTILE_SITE_KEY: ${CUSTOMER_WEB_TURNSTILE_SITE_KEY:-${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}}
+    container_name: fooddelivery-user
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin-web/Dockerfile
+      args:
+        VITE_API_URL: ${ADMIN_WEB_API_URL:-http://localhost:4000}
+        VITE_TURNSTILE_SITE_KEY: ${ADMIN_WEB_TURNSTILE_SITE_KEY:-${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}}
+    container_name: fooddelivery-admin
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  restaurant:
+    build:
+      context: .
+      dockerfile: apps/restaurant-web/Dockerfile
+      args:
+        VITE_API_URL: ${RESTAURANT_WEB_API_URL:-http://localhost:4000}
+        VITE_TURNSTILE_SITE_KEY: ${RESTAURANT_WEB_TURNSTILE_SITE_KEY:-${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}}
+    container_name: fooddelivery-restaurant
+    ports:
+      - "5175:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

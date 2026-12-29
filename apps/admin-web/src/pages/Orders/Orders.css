@@ -1,0 +1,72 @@
+.order-item {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: box-shadow 0.2s ease;
+}
+
+.order-item:hover {
+  box-shadow: var(--shadow);
+}
+
+.order-item img {
+  border-radius: 8px;
+}
+
+.order-item-food,
+.order-item-name {
+  font-weight: 600;
+}
+
+.order-item-name {
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
+
+.order-item-address {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.order-item select {
+  background-color: var(--body-color);
+  border: 1.5px solid var(--border-color);
+  width: max(10vw, 130px);
+  padding: 9px 12px;
+  outline: none;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.order-item select:focus {
+  border-color: var(--primary-color);
+}
+
+@media (max-width: 1000px) {
+  .order-item {
+    font-size: 13px;
+    grid-template-columns: 0.5fr 2fr 1fr;
+    padding: 16px 12px;
+    gap: 16px;
+  }
+  .order-item select {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .order-item img {
+    width: 40px;
+  }
+}
+

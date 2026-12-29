@@ -1,0 +1,840 @@
+/* ============================================================
+   FoodDelivery — Modern Toast Notification Stylesheet
+   Designed based on rounded card with squircle icon badge,
+   matching border accents, clean typography, and action button.
+   ============================================================ */
+
+:root {
+  --df-toast-info-color: #2563eb;
+  --df-toast-info-shadow: rgba(37, 99, 235, 0.16);
+  --df-toast-success-color: #16a34a;
+  --df-toast-success-shadow: rgba(22, 163, 74, 0.16);
+  --df-toast-warning-color: #f59e0b;
+  --df-toast-warning-shadow: rgba(245, 158, 11, 0.16);
+  --df-toast-error-color: #ef4444;
+  --df-toast-error-shadow: rgba(239, 68, 68, 0.16);
+}
+
+/* Toast Container positioning and responsive sizing */
+.Toastify__toast-container {
+  width: 100% !important;
+  max-width: 440px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  z-index: 999999 !important;
+}
+
+/* Fallback cho browser cũ không hỗ trợ max() hoặc env() (NTF-019) */
+.fooddelivery-toast-container-top-right,
+.Toastify__toast-container--top-right {
+  top: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+}
+
+.fooddelivery-toast-container-bottom-right,
+.Toastify__toast-container--bottom-right {
+  bottom: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+}
+
+.fooddelivery-toast-container-bottom-center,
+.Toastify__toast-container--bottom-center {
+  bottom: 28px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+@media (max-width: 768px) {
+  .Toastify__toast-container,
+  .fooddelivery-toast-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    left: 12px !important;
+    right: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Basic fallback for small screens */
+  .fooddelivery-toast-container-top-right,
+  .Toastify__toast-container--top-right {
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+
+  .fooddelivery-toast-container-bottom-center,
+  .fooddelivery-toast-container-bottom-right,
+  .Toastify__toast-container--bottom-center,
+  .Toastify__toast-container--bottom-right {
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Progressive enhancement: Modern browsers with env() & max() support (NTF-019) */
+@supports (top: env(safe-area-inset-top)) {
+  @media (max-width: 768px) {
+    .fooddelivery-toast-container-top-right,
+    .Toastify__toast-container--top-right,
+    .Toastify__toast-container--top-left,
+    .Toastify__toast-container--top-center {
+      top: max(12px, env(safe-area-inset-top, 12px)) !important;
+      left: max(12px, env(safe-area-inset-left, 12px)) !important;
+      right: max(12px, env(safe-area-inset-right, 12px)) !important;
+    }
+
+    .fooddelivery-toast-container-bottom-right,
+    .fooddelivery-toast-container-bottom-left,
+    .fooddelivery-toast-container-bottom-center,
+    .Toastify__toast-container--bottom-center,
+    .Toastify__toast-container--bottom-right,
+    .Toastify__toast-container--bottom-left {
+      bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+      left: max(12px, env(safe-area-inset-left, 12px)) !important;
+      right: max(12px, env(safe-area-inset-right, 12px)) !important;
+    }
+  }
+}
+
+/* Base Toast Card */
+.Toastify__toast {
+  position: relative !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  margin-bottom: 14px !important;
+  padding: 18px 20px 20px 20px !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif !important;
+  cursor: default !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s ease !important;
+}
+
+.Toastify__toast:hover {
+  transform: translateY(-2px);
+}
+
+/* Status variants: 2px colored border + matching soft glow shadow */
+.Toastify__toast--info,
+.Toastify__toast--default {
+  border: 2px solid var(--df-toast-info-color) !important;
+  box-shadow: 0 16px 36px -4px var(--df-toast-info-shadow),
+              0 4px 12px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.Toastify__toast--success {
+  border: 2px solid var(--df-toast-success-color) !important;
+  box-shadow: 0 16px 36px -4px var(--df-toast-success-shadow),
+              0 4px 12px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.Toastify__toast--warning {
+  border: 2px solid var(--df-toast-warning-color) !important;
+  box-shadow: 0 16px 36px -4px var(--df-toast-warning-shadow),
+              0 4px 12px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.Toastify__toast--error {
+  border: 2px solid var(--df-toast-error-color) !important;
+  box-shadow: 0 16px 36px -4px var(--df-toast-error-shadow),
+              0 4px 12px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Toast Body */
+.Toastify__toast-body {
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+  color: #334155 !important;
+  font-weight: 400 !important;
+  overflow: visible !important;
+}
+
+/* Default built-in icons styled as squircle badge */
+.Toastify__toast-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 9px !important;
+  margin-right: 12px !important;
+  margin-top: 1px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.Toastify__toast--info .Toastify__toast-icon,
+.Toastify__toast--default .Toastify__toast-icon {
+  background: var(--df-toast-info-color) !important;
+}
+
+.Toastify__toast--success .Toastify__toast-icon {
+  background: var(--df-toast-success-color) !important;
+}
+
+.Toastify__toast--warning .Toastify__toast-icon {
+  background: var(--df-toast-warning-color) !important;
+}
+
+.Toastify__toast--error .Toastify__toast-icon {
+  background: var(--df-toast-error-color) !important;
+}
+
+.Toastify__toast-icon svg {
+  fill: #ffffff !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Close Button: Hidden per request to remove all toast buttons */
+.Toastify__close-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Progress bar styled smoothly along the bottom curve */
+.Toastify__progress-bar {
+  height: 3.5px !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  opacity: 0.8 !important;
+  border-bottom-left-radius: 18px !important;
+  border-bottom-right-radius: 18px !important;
+}
+
+.Toastify__progress-bar--info,
+.Toastify__progress-bar--default {
+  background: var(--df-toast-info-color) !important;
+}
+
+.Toastify__progress-bar--success {
+  background: var(--df-toast-success-color) !important;
+}
+
+.Toastify__progress-bar--warning {
+  background: var(--df-toast-warning-color) !important;
+}
+
+.Toastify__progress-bar--error {
+  background: var(--df-toast-error-color) !important;
+}
+
+/* ============================================================
+   Custom Rich Toast Card Component (.df-toast)
+   ============================================================ */
+.df-toast {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header line: Squircle Icon + Title */
+.df-toast-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-right: 0 !important;
+}
+
+/* The squircle icon badge */
+.df-toast-badge {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.df-toast--info .df-toast-badge {
+  background: var(--df-toast-info-color);
+}
+
+.df-toast--success .df-toast-badge {
+  background: var(--df-toast-success-color);
+}
+
+.df-toast--warning .df-toast-badge {
+  background: var(--df-toast-warning-color);
+}
+
+.df-toast--error .df-toast-badge {
+  background: var(--df-toast-error-color);
+}
+
+.df-toast-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Bold Title */
+.df-toast-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Description text */
+.df-toast-message {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 8px 0 0 0;
+  word-break: break-word;
+}
+
+/* Action Button Container: Hidden per request to remove all buttons */
+.df-toast-actions,
+.df-toast-btn-action,
+.df-toast-btn-secondary {
+  display: none !important;
+}
+
+/* Primary Action Button (like "Learn More" in photo) */
+.df-toast-btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--df-toast-info-color);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.3);
+  user-select: none;
+}
+
+.df-toast--success .df-toast-btn-action {
+  background: var(--df-toast-success-color);
+  box-shadow: 0 4px 12px -2px rgba(22, 163, 74, 0.3);
+}
+
+.df-toast--warning .df-toast-btn-action {
+  background: var(--df-toast-warning-color);
+  box-shadow: 0 4px 12px -2px rgba(245, 158, 11, 0.3);
+}
+
+.df-toast--error .df-toast-btn-action {
+  background: var(--df-toast-error-color);
+  box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.3);
+}
+
+.df-toast-btn-action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.df-toast-btn-action:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* Secondary / Dismiss button if desired */
+.df-toast-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.df-toast-btn-secondary:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* ============================================================
+   Compact dark accent toast — shared visual language
+   ============================================================ */
+.Toastify__toast-container {
+  max-width: 360px !important;
+  padding: 12px !important;
+}
+
+.Toastify__toast {
+  min-height: 0 !important;
+  margin-bottom: 10px !important;
+  padding: 14px 16px 15px 20px !important;
+  border: 0 !important;
+  border-left: 4px solid var(--df-toast-info-color) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.24) !important;
+  overflow: hidden !important;
+}
+
+.Toastify__toast:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 14px 28px rgba(2, 6, 23, 0.3) !important;
+}
+
+.Toastify__toast--info,
+.Toastify__toast--default {
+  border-left-color: var(--df-toast-info-color) !important;
+}
+
+.Toastify__toast--success {
+  border-left-color: var(--df-toast-success-color) !important;
+}
+
+.Toastify__toast--warning {
+  border-left-color: var(--df-toast-warning-color) !important;
+}
+
+.Toastify__toast--error {
+  border-left-color: var(--df-toast-error-color) !important;
+}
+
+.Toastify__toast-body {
+  color: #475569 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.Toastify__toast-icon,
+.df-toast-badge {
+  display: none !important;
+}
+
+.df-toast {
+  color: #0f172a;
+}
+
+.df-toast-header {
+  min-height: 20px;
+  gap: 0;
+  padding-right: 26px;
+}
+
+.df-toast-title {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.df-toast-message {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.Toastify__close-button {
+  top: 10px !important;
+  right: 10px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  color: var(--df-toast-info-color) !important;
+  opacity: 0.72 !important;
+}
+
+.Toastify__close-button:hover,
+.Toastify__close-button:focus-visible {
+  opacity: 1 !important;
+  background: rgba(15, 23, 42, 0.08) !important;
+  transform: none !important;
+}
+
+.Toastify__close-button:focus-visible,
+.df-toast-btn-action:focus-visible,
+.df-toast-btn-secondary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.Toastify__progress-bar {
+  height: 2px !important;
+  opacity: 1 !important;
+  border-radius: 0 !important;
+}
+
+.df-toast-actions {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.df-toast-btn-action,
+.df-toast-btn-secondary {
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: none;
+}
+
+.df-toast-btn-action {
+  background: var(--df-toast-info-color);
+}
+
+.df-toast--success .df-toast-btn-action {
+  background: var(--df-toast-success-color);
+}
+
+.df-toast--warning .df-toast-btn-action {
+  background: var(--df-toast-warning-color);
+  color: #111827;
+}
+
+.df-toast--error .df-toast-btn-action {
+  background: var(--df-toast-error-color);
+}
+
+.df-toast-btn--secondary,
+.df-toast-btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.df-toast-btn-action:hover,
+.df-toast-btn-secondary:hover {
+  filter: brightness(1.08);
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .Toastify__toast-container {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .Toastify__toast {
+    margin-bottom: 8px !important;
+    padding: 13px 15px 14px 19px !important;
+  }
+}
+
+/* ============================================================
+   Dark Mode Styles (NTF-010)
+   ============================================================ */
+.dark-mode .Toastify__toast,
+[data-theme="dark"] .Toastify__toast {
+  background: #111827 !important;
+  color: #f8fafc !important;
+}
+
+.dark-mode .df-toast-title,
+[data-theme="dark"] .df-toast-title {
+  color: #f8fafc;
+}
+
+.dark-mode .df-toast-message,
+[data-theme="dark"] .df-toast-message {
+  color: #cbd5e1;
+}
+
+.dark-mode .Toastify__toast-body,
+[data-theme="dark"] .Toastify__toast-body {
+  color: #cbd5e1 !important;
+}
+
+.dark-mode .Toastify__close-button,
+[data-theme="dark"] .Toastify__close-button {
+  color: #f8fafc !important;
+}
+
+.dark-mode .Toastify__close-button:hover,
+[data-theme="dark"] .Toastify__close-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark-mode .df-toast-btn-secondary,
+[data-theme="dark"] .df-toast-btn-secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.dark-mode .df-toast-btn-secondary:hover,
+[data-theme="dark"] .df-toast-btn-secondary:hover {
+  background: #475569;
+  color: #ffffff;
+}
+
+/* ============================================================
+   prefers-reduced-motion support (NTF-010)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .Toastify__toast {
+    transition: none !important;
+    transform: none !important;
+  }
+  .Toastify__toast:hover {
+    transform: none !important;
+  }
+  .df-toast-btn-action,
+  .df-toast-btn-secondary,
+  .df-confirm-modal {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   Accessible Confirmation Modal (.df-confirm-modal) (NTF-001, NTF-009, NTF-013)
+   ============================================================ */
+.df-confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: dfFadeIn 0.18s ease-out;
+}
+
+.df-confirm-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: dfModalScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark-mode .df-confirm-modal,
+[data-theme="dark"] .df-confirm-modal {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.df-confirm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dark-mode .df-confirm-modal-header,
+[data-theme="dark"] .df-confirm-modal-header {
+  border-bottom-color: #334155;
+}
+
+.df-confirm-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.dark-mode .df-confirm-modal-title,
+[data-theme="dark"] .df-confirm-modal-title {
+  color: #f8fafc;
+}
+
+.df-confirm-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.df-confirm-modal-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark-mode .df-confirm-modal-close:hover,
+[data-theme="dark"] .df-confirm-modal-close:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.df-confirm-modal-body {
+  padding: 20px 24px;
+}
+
+.df-confirm-modal-message {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.dark-mode .df-confirm-modal-message,
+[data-theme="dark"] .df-confirm-modal-message {
+  color: #cbd5e1;
+}
+
+.df-confirm-modal-prompt-group {
+  margin-top: 16px;
+}
+
+.df-prompt-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.dark-mode .df-prompt-label,
+[data-theme="dark"] .df-prompt-label {
+  color: #e2e8f0;
+}
+
+.df-prompt-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.df-prompt-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.dark-mode .df-prompt-input,
+[data-theme="dark"] .df-prompt-input {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+.df-confirm-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+}
+
+.dark-mode .df-confirm-modal-footer,
+[data-theme="dark"] .df-confirm-modal-footer {
+  background: #0f172a;
+  border-top-color: #334155;
+}
+
+.df-confirm-btn-cancel {
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.df-confirm-btn-cancel:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark-mode .df-confirm-btn-cancel,
+[data-theme="dark"] .df-confirm-btn-cancel {
+  background: #1e293b;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+
+.df-confirm-btn-submit {
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: #ffffff;
+}
+
+.df-confirm-btn-submit.df-btn--primary {
+  background: #2563eb;
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+}
+
+.df-confirm-btn-submit.df-btn--primary:hover {
+  background: #1d4ed8;
+}
+
+.df-confirm-btn-submit.df-btn--danger {
+  background: #ef4444;
+  box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.35);
+}
+
+.df-confirm-btn-submit.df-btn--danger:hover {
+  background: #dc2626;
+}
+
+.df-confirm-btn-submit:disabled,
+.df-confirm-btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes dfFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dfModalScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

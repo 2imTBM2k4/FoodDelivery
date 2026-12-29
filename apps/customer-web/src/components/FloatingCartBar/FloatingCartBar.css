@@ -1,0 +1,116 @@
+/* ============================================================
+   Apple Floating Sticky Bar (docs/design/DESIGN-apple.md)
+   Parchment 80% with backdrop-filter blur(20px)
+   Height 64px · 12px 32px padding · Hairline top border
+   Running total in 17px body · Action Blue pill button
+   ============================================================ */
+
+.apple-floating-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  height: 64px;
+  background-color: rgba(245, 245, 247, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--apple-hairline-soft);
+  display: flex;
+  align-items: center;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+}
+
+.apple-floating-sticky-bar.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dark-mode .apple-floating-sticky-bar {
+  background-color: rgba(26, 26, 28, 0.84);
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.apple-sticky-bar-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.apple-sticky-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.apple-sticky-bag-icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--apple-canvas);
+  border: 1px solid var(--apple-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--apple-primary);
+}
+
+.dark-mode .apple-sticky-bag-icon {
+  background-color: var(--apple-surface-tile-1);
+}
+
+.apple-sticky-bag-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--apple-primary);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apple-sticky-bar-pricing {
+  display: flex;
+  flex-direction: column;
+}
+
+.apple-sticky-item-count {
+  font-family: var(--font-text);
+  font-size: 12px;
+  color: var(--apple-body-muted);
+}
+
+/* 17px Weight 600 running total */
+.apple-sticky-total {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.374px;
+  color: var(--apple-ink);
+}
+
+.apple-sticky-cta {
+  padding: 9px 20px !important;
+  font-size: 14px !important;
+}
+
+@media (max-width: 520px) {
+  .apple-sticky-item-count {
+    display: none;
+  }
+}

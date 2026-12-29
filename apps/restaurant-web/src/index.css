@@ -1,0 +1,12 @@
+﻿@import "@food-delivery/web-ui/tokens.css";
+
+.app-content {
+  display: flex;
+  min-height: 100vh;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
