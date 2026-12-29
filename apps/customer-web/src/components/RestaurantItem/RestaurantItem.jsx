@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Clock, Star, Zap } from 'lucide-react';
 import './RestaurantItem.css';
-import { StoreContext } from '../../context/StoreContext';
+import { StoreContext } from '../../context/store-context';
 import { assets } from '../../assets/assets';
 import { formatDistance } from '../../lib/distance';
 

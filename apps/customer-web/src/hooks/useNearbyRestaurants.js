@@ -1,5 +1,5 @@
 import { useContext, useMemo } from "react";
-import { StoreContext } from "../context/StoreContext";
+import { StoreContext } from "../context/store-context";
 import {
   haversineKm,
   estimateEtaMinutes,

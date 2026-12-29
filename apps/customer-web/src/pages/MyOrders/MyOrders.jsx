@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import { useNavigate } from "react-router-dom";
 import {

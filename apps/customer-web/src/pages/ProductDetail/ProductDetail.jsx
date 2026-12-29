@@ -2,7 +2,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { Star, ArrowLeft } from "lucide-react";
 import "./ProductDetail.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { ErrorState } from "@food-delivery/web-ui/components/StateBlock";
 import ItemOptionsSheet from "../../components/ItemOptionsSheet/ItemOptionsSheet";
 import { assets } from "../../assets/assets";

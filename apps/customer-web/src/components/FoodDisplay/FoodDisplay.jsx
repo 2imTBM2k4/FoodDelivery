@@ -2,7 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import { UtensilsCrossed } from "lucide-react";
 import "./FoodDisplay.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import FoodItem from "../FoodItem/FoodItem";
 import Reveal from "../Reveal/Reveal";
 import { SkeletonGrid } from "../Skeleton/Skeleton";

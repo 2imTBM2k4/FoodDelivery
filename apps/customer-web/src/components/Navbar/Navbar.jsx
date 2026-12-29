@@ -11,7 +11,7 @@ import {
   Plane,
 } from "lucide-react";
 import { io } from "socket.io-client";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { API_URL } from "../../config/api";
 import Avatar from "../Avatar/Avatar";
 import RoundedSelect from "../RoundedSelect/RoundedSelect";

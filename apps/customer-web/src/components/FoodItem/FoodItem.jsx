@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Plus, Settings2 } from "lucide-react";
 import "./FoodItem.css";
 import { assets } from "../../assets/assets";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import ItemOptionsSheet from "../ItemOptionsSheet/ItemOptionsSheet";
 import { formatVND } from "@food-delivery/web-ui/utils/money";
 

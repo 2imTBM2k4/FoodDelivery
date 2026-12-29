@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback, useContext } from "r
 import { useParams, useNavigate } from "react-router-dom";
 import { Star, Store, UtensilsCrossed, MapPin, ChevronDown, Check } from "lucide-react";
 import "./RestaurantPage.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import FoodDisplay from "../../components/FoodDisplay/FoodDisplay";
 import { SkeletonGrid } from "../../components/Skeleton/Skeleton";
 import { EmptyState, ErrorState } from "@food-delivery/web-ui/components/StateBlock";

@@ -1,7 +1,7 @@
 ﻿import { useEffect, useContext, useRef } from "react";
 import "./Verify.css";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import { verifyPaymentStatus } from "../../utils/paymentVerification";
 

@@ -1,6 +1,6 @@
 ﻿import { useCallback, useContext, useState, useEffect, useRef } from "react";
 import "./LoginPopup.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";

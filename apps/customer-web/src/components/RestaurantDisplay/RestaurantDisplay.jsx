@@ -1,7 +1,7 @@
 ﻿import { useContext } from 'react';
 import { Store } from 'lucide-react';
 import './RestaurantDisplay.css';
-import { StoreContext } from '../../context/StoreContext';
+import { StoreContext } from '../../context/store-context';
 import RestaurantItem from '../RestaurantItem/RestaurantItem';
 import Reveal from '../Reveal/Reveal';
 import { SkeletonGrid } from '../Skeleton/Skeleton';

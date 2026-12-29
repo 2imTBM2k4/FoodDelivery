@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Check } from "lucide-react";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import "./Checkout.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import OrderSummary from "../../components/OrderSummary/OrderSummary";
 import ItemOptionsSheet from "../../components/ItemOptionsSheet/ItemOptionsSheet";
 import AddressFormModal from "../../components/AddressFormModal/AddressFormModal";

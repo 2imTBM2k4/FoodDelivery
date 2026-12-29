@@ -1,12 +1,11 @@
 ﻿import axios from "axios";
-import { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import { clearCustomerAuthStorage, createCustomerClient } from "../api/customerClient";
 import { API_URL } from "../config/api";
 import { reverseGeocode } from "../lib/trackasia";
 import { haversineKm } from "../lib/distance";
-
-export const StoreContext = createContext(null);
+import { StoreContext } from "./store-context";
 
 const StoreContextProvider = (props) => {
   const [cartSummaries, setCartSummaries] = useState([]);

@@ -3,7 +3,7 @@ import { ChevronRight, ShoppingCart, Store, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import { EmptyState } from "@food-delivery/web-ui/components/StateBlock";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { cartMeta } from "../../lib/cartState";
 import "./Cart.css";
 

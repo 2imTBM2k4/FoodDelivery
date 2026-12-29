@@ -1,6 +1,6 @@
 import { useState, useContext, useEffect } from "react";
 import "./Cart.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { useNavigate, useParams } from "react-router-dom";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import { ShoppingCart, Store, Trash2, Plus, Minus } from "lucide-react";

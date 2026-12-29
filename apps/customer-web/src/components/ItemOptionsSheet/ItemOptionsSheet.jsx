@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { X, Plus, Minus } from "lucide-react";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import "./ItemOptionsSheet.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { assets } from "../../assets/assets";
 import { formatVND } from "@food-delivery/web-ui/utils/money";
 

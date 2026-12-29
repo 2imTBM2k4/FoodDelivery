@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Bike, ChevronRight } from "lucide-react";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import "./ActiveOrderBar.css";
 
 const ACTIVE_STATUSES = ["pending_payment", "pending", "preparing", "delivering", "arrived_at_delivery"];

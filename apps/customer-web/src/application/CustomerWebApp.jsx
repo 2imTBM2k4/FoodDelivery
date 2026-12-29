@@ -14,7 +14,7 @@ import Verify from "../pages/Verify/Verify";
 import MyOrders from "../pages/MyOrders/MyOrders";
 import Profile from "../pages/Profile/Profile";
 import ProductDetail from "../pages/ProductDetail/ProductDetail";
-import { StoreContext } from "../context/StoreContext";
+import { StoreContext } from "../context/store-context";
 import RestaurantsPage from "../pages/Restaurants/RestaurantsPage";
 import RestaurantPage from "../pages/Restaurant/RestaurantPage";
 import FloatingCartBar from "../components/FloatingCartBar/FloatingCartBar";

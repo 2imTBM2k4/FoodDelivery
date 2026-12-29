@@ -1,7 +1,7 @@
 ﻿import { useContext, useState } from "react";
 import { ChevronUp, Minus, Pencil, Plus, Trash2 } from "lucide-react";
 import "./OrderSummary.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { formatVND } from "@food-delivery/web-ui/utils/money";
 
 /**

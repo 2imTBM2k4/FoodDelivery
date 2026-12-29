@@ -1,6 +1,6 @@
 ﻿import { useContext, useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
 import axios from "axios";
 import { CheckCircle, AlertTriangle, Loader2, ArrowRight, Mail, Home } from "lucide-react";

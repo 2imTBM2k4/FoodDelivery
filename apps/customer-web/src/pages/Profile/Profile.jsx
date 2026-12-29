@@ -19,7 +19,7 @@ import {
   EyeOff,
   RotateCcw,
 } from "lucide-react";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { EmptyState } from "@food-delivery/web-ui/components/StateBlock";
 import "./Profile.css";
 import AddressBookManager from "../../components/AddressBookManager/AddressBookManager";

@@ -2,7 +2,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { ShoppingBag, ChevronRight } from "lucide-react";
 import "./FloatingCartBar.css";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import { formatVND } from "@food-delivery/web-ui/utils/money";
 
 const FloatingCartBar = () => {

@@ -2,7 +2,7 @@
 import { createPortal } from "react-dom";
 import { Star } from "lucide-react";
 import { notificationService } from "@food-delivery/web-ui/utils/toast";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../../context/store-context";
 import "./OrderReviewPrompt.css";
 
 const targetLabel = (targetType) =>
